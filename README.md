@@ -60,7 +60,7 @@ lake env lean -j 1 AxiomAudit.lean
 
 ## Full Lean proof of the answer to Problem 1
 
-`lean-mathlib/` (Lean 4 v4.36.0 with Mathlib) proves the end-to-end statement `AllieSpec.problem1_answer`: for every $R\ge3$ there is a finite connected snark $G$ with resistance $r(G)=R$ and weak oddness = oddness = $2R-2$. Snarks, resistance, even factors, 2-factors, weak oddness and oddness are defined from scratch in `AllieSpec/Spec.lean`, using Mathlib's `SimpleGraph`. `#print axioms AllieSpec.problem1_answer` reports only `[propext, Classical.choice, Quot.sound]`. There is no `sorry` and no `native_decide`.
+`lean-mathlib/` (Lean 4 v4.36.0 with Mathlib) proves the end-to-end statement `AllieSpec.problem1_answer`: for every $R\ge3$ there is a finite connected snark $G$ with resistance $r(G)=R$ and weak oddness = oddness = $2R-2$. Snarks, resistance, even factors, 2-factors, weak oddness and oddness are defined from scratch in `AllieSpec/Spec.lean`, using Mathlib's `SimpleGraph`. `#print axioms AllieSpec.problem1_answer` reports only `[propext, Classical.choice, Quot.sound]`. The proof uses no `sorry` and no `native_decide`. The older `SnarkOddness` library is bundled here because `AllieSpec` imports some of its lemmas, but none of the lemmas it uses depend on `native_decide`.
 
 ```sh
 cd lean-mathlib
