@@ -1,0 +1,69 @@
+snark weak-oddness/sharpness verification bundle
+date: 2026-11-27T02:13:51Z
+uv: uv 0.12.1 (329541a50 2026-07-31 aarch64-apple-darwin)
+
+== 1/4 verify_sharpness.py ==
+k=1: 3 deletions, 2-factor odd-cycle counts [4]
+k=2: 4 deletions, 2-factor odd-cycle counts [6, 8]
+k=3: 5 deletions, 2-factor odd-cycle counts [8, 10, 12]
+k=4: 6 deletions, 2-factor odd-cycle counts [10, 12, 14, 16]
+k=5: 7 deletions, 2-factor odd-cycle counts [12, 14, 16, 18, 20]
+k=6: 8 deletions, 2-factor odd-cycle counts [14, 16, 18, 20, 22, 24]
+k=7: 9 deletions, 2-factor odd-cycle counts [16, 18, 20, 22, 24, 26, 28]
+k=8: 10 deletions, 2-factor odd-cycle counts [18, 20, 22, 24, 26, 28, 30, 32]
+Heawood expansion: 616 vertices, girth 6, 3 deletions and a 2-factor with 4 odd cycles.
+All local certificates and sample chain compositions verified.
+
+== 2/4 check_realizability.py ==
+ring b=2: n=18 (r,w',w)=(2, 2, 2) expected (2, 2, 2) OK
+ring b=4: n=36 (r,w',w)=(4, 4, 4) expected (4, 4, 4) OK
+ring b=6: n=54 (r,w',w)=(6, 6, 6) expected (6, 6, 6) OK
+upper a=2: n=10 (r,w',w)=(2, 2, 2) expected (2, 2, 2) OK
+upper a=3: n=28 (r,w',w)=(3, 4, 4) expected (3, 4, 4) OK
+upper a=4: n=56 (r,w',w)=(4, 6, 6) expected (4, 6, 6) OK
+join a=3 b=2 flip=False -> (R,W)=(3,4): n=46 (r,w',w)=(3, 4, 4) expected (3, 4, 4) OK
+join a=3 b=2 flip=True -> (R,W)=(3,4): n=46 (r,w',w)=(3, 4, 4) expected (3, 4, 4) OK
+join a=2 b=4 flip=False -> (R,W)=(4,4): n=46 (r,w',w)=(4, 4, 4) expected (4, 4, 4) OK
+join a=2 b=4 flip=True -> (R,W)=(4,4): n=46 (r,w',w)=(4, 4, 4) expected (4, 4, 4) OK
+join a=4 b=2 flip=False -> (R,W)=(4,6): n=74 (r,w',w)=(4, 6, 6) expected (4, 6, 6) OK
+join a=4 b=2 flip=True -> (R,W)=(4,6): n=74 (r,w',w)=(4, 6, 6) expected (4, 6, 6) OK
+join a=3 b=4 flip=False -> (R,W)=(5,6): n=64 (r,w',w)=(5, 6, 6) expected (5, 6, 6) OK
+join a=3 b=4 flip=True -> (R,W)=(5,6): n=64 (r,w',w)=(5, 6, 6) expected (5, 6, 6) OK
+join a=2 b=6 flip=False -> (R,W)=(6,6): n=64 (r,w',w)=(6, 6, 6) expected (6, 6, 6) OK
+join a=2 b=6 flip=True -> (R,W)=(6,6): n=64 (r,w',w)=(6, 6, 6) expected (6, 6, 6) OK
+join a=5 b=2 flip=False -> (R,W)=(5,8): n=102 (r,w',w)=(5, 8, 8) expected (5, 8, 8) OK
+join a=5 b=2 flip=True -> (R,W)=(5,8): n=102 (r,w',w)=(5, 8, 8) expected (5, 8, 8) OK
+ALL OK
+
+== 3/4 verify_family.py ==
+H28: cubic, connected, bridgeless; rotation maps the right end-block onto the left end-block
+finite block tables: all six upper witnesses direct; all six lower DRAT certificates VERIFIED
+interface DP identity: every even factor has at least 2k+2 odd components
+odd period-two template: proper after deleting k+2 edges; local counts 2+1+...+1+2=k+2
+even period-two template: proper after deleting k+2 edges; local counts 2+1+...+1+2=k+2
+FAMILY VERIFIED: for every k>=5, the chain G_k has
+  omega_prime(G_k) >= 2k+2  (certified block-table interface DP)
+  r(G_k) <= k+2             (period-two deletion colouring)
+Using Theorem 1 of arXiv:2611.32276 gives equality:
+  r(G_k)=k+2 and omega_prime(G_k)=2k+2, hence ratio=(2k+2)/(k+2)->2.
+FAMILY VERIFIER OK
+
+== 4/4 witness/check_witnesses.py ==
+R2_petersen: n=10, m=15; simple cubic connected bridgeless; graph6 and edge list agree
+  exact resistance r=2
+  exact weak oddness omega'=2
+  exact oddness omega=2
+  (r,omega',omega)=(2, 2, 2), expected (2, 2, 2): OK
+R3_chain1: n=28, m=42; simple cubic connected bridgeless; graph6 and edge list agree
+  exact resistance r=3
+  exact weak oddness omega'=4
+  exact oddness omega=4
+  (r,omega',omega)=(3, 4, 4), expected (3, 4, 4): OK
+R4_chain2: n=56, m=84; simple cubic connected bridgeless; graph6 and edge list agree
+  exact resistance r=4
+  exact weak oddness omega'=6
+  exact oddness omega=6
+  (r,omega',omega)=(4, 6, 6), expected (4, 6, 6): OK
+ALL WITNESSES EXACTLY VERIFIED
+
+RUN_ALL OK
