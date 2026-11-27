@@ -58,16 +58,29 @@ lake build
 lake env lean -j 1 AxiomAudit.lean
 ```
 
+## Full Lean proof of the answer to Problem 1
+
+`lean-mathlib/` (Lean 4 v4.36.0 with Mathlib) proves the end-to-end statement `AllieSpec.problem1_answer`: for every $R\ge3$ there is a finite connected snark $G$ with resistance $r(G)=R$ and weak oddness = oddness = $2R-2$. Snarks, resistance, even factors, 2-factors, weak oddness and oddness are defined from scratch in `AllieSpec/Spec.lean`, using Mathlib's `SimpleGraph`. `#print axioms AllieSpec.problem1_answer` reports only `[propext, Classical.choice, Quot.sound]`. There is no `sorry` and no `native_decide`.
+
+```sh
+cd lean-mathlib
+lake exe cache get   # Mathlib build cache
+lake build
+lake env lean AxiomAudit.lean
+```
+
+This covers Theorem A, the chain family. The arbitrary-girth lift and the full (R,W) pair characterization are still checked only on paper and with the scripts.
+
 ## What the machine checks do and do not prove
 
 - The Python scripts check finite certificates and exact small cases. They do not by themselves prove the infinite families or the arbitrary-girth construction.
 - The DRAT certificates conclusively verify unsatisfiability of the emitted finite CNFs, but the correctness of the translation from graph properties to those CNFs is a mathematical claim checked by the surrounding proof and scripts, not a formal compiler correctness proof.
-- The Lean development checks finite block certificates, exact chain-resistance arithmetic, connectivity/component lemmas, factor-assembly certificates, cut and parity lemmas, and punctured-Petersen ring lower bounds. It does **not** yet assemble the full end-to-end infinite-chain theorem, the arbitrary-girth lift, the abstract join theorem, or the full pair characterization.
+- The Lean development checks finite block certificates, exact chain-resistance arithmetic, connectivity/component lemmas, factor-assembly certificates, cut and parity lemmas, and punctured-Petersen ring lower bounds. It does not assemble the infinite-chain theorem (see `lean-mathlib/` for that), the arbitrary-girth lift, the abstract join theorem, or the full pair characterization.
 - The six-state finite block-cost table in Lean is discharged by one consolidated `native_decide`. The axiom audit records the auto-generated native-compilation trust axiom `SnarkOddness.all_finite_checks._native.native_decide.ax_1_1`; the ring lower bounds and several supporting modules do not use it. See [lean/VERIFICATION.md](lean/VERIFICATION.md) and [lean/AXIOM_AUDIT.txt](lean/AXIOM_AUDIT.txt).
 
 ## How this was produced
 
-Arush Wadhawan (Green Hope High School) directed AI research agents: Claude Opus 5.5, together with AI coding agents for the computations and the Lean code. The agents found the construction, wrote the proof and wrote the checking code, and Arush reviewed the argument. No human referee has checked the full proof yet, so corrections are very welcome. A complete Lean 4 formalization of Theorem A (with Mathlib) is in progress.
+Arush Wadhawan (Green Hope High School) directed AI research agents: Claude Opus 5.5, together with AI coding agents for the computations and the Lean code. The agents found the construction, wrote the proof and wrote the checking code, and Arush reviewed the argument. No human referee has checked the full proof yet, so corrections are very welcome. A complete Lean 4 formalization of Theorem A (with Mathlib) is in `lean-mathlib/`.
 
 ## License
 

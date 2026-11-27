@@ -1,0 +1,16 @@
+name = "allie"
+version = "0.1.0"
+defaultTargets = ["SnarkOddness", "AllieSpec"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# The earlier Mathlib-free development (copied unchanged from ../lean).
+[[lean_lib]]
+name = "SnarkOddness"
+
+# The Mathlib-based end-to-end proof of Allie's Problem 1.
+[[lean_lib]]
+name = "AllieSpec"

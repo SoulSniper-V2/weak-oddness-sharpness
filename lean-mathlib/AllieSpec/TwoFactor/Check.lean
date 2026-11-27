@@ -1,0 +1,11 @@
+import AllieSpec.Spec
+#check Nat.add_mul_mod_self_left
+#check Nat.add_mul_mod_self_right
+#check Nat.add_mul_div_left
+#check Nat.add_mul_div_right
+#check Nat.mod_eq_of_lt
+#check Nat.mul_add_mod_self_left
+#check Nat.div_eq_of_lt_le
+#check Nat.div_eq_of_lt
+#check Nat.mul_div_add_mod
+#check Nat.div_eq_iff_lt
